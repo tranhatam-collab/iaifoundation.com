@@ -20,7 +20,7 @@ import { approveRunService, rejectRunService } from '../modules/approvals/approv
 import { createPaymentIntentService, authorizePaymentService, capturePaymentService } from '../modules/payments/payments.service.js';
 import { createDeviceService, sendDeviceCommandService, quarantineDeviceService } from '../modules/devices/devices.service.js';
 import { createWalletProfileService, createBeneficiaryService } from '../modules/wallet-profiles/wallet-profiles.service.js';
-import { createGatewayService, testGatewayService } from '../modules/gateways/gateways.service.js';
+import { createGatewayService } from '../modules/gateways/gateways.service.js';
 import { getUsageSummary } from '../modules/usage-billing/usage-billing.service.js';
 
 const v1 = new Hono<{ Bindings: Env; Variables: { auth: AuthContext } }>();

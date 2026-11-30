@@ -1,5 +1,5 @@
 import type { D1Database } from '@cloudflare/workers-types';
-import { RUN_STATUS, STEP_STATUS } from '@intent-os/contracts/enums';
+import { RUN_STATUS } from '@intent-os/contracts/enums';
 import { resolveNextStep } from '../coordinator/run-coordinator.js';
 import { runStep } from '../coordinator/step-runner.js';
 import { finalizeRun } from '../finalizer/finalizer.js';
@@ -12,8 +12,6 @@ export interface WorkflowContext {
 }
 
 export async function executeRunWorkflow(ctx: WorkflowContext, runId: string): Promise<void> {
-  const now = new Date().toISOString();
-
   await publishEvent(ctx, 'run.state_changed', { from: 'created', to: 'running' }, runId);
 
   while (true) {

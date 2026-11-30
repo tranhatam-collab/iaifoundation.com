@@ -19,7 +19,6 @@ export async function sendNotification(
   requestId: string,
 ): Promise<string> {
   const id = `notif_${crypto.randomUUID().replace(/-/g, '').slice(0, 16)}`;
-  const now = new Date().toISOString();
 
   // TODO: Implement actual notification delivery via provider
   // - Email: SendGrid, AWS SES

@@ -1,7 +1,7 @@
 import type { D1Database } from '@cloudflare/workers-types';
 import { AppError, ERROR_CODES } from '@intent-os/contracts/api';
 import { emitAuditEvent, createAuditEvent } from '@intent-os/audit-sdk/emit';
-import { findDeviceById, findDevicesByWorkspace, insertDevice, updateDeviceStatus, insertDeviceCommand } from '@intent-os/db/repositories/devices.repo';
+import { findDeviceById, insertDevice, updateDeviceStatus, insertDeviceCommand } from '@intent-os/db/repositories/devices.repo';
 
 export interface CreateDeviceInput {
   tenant_id: string;

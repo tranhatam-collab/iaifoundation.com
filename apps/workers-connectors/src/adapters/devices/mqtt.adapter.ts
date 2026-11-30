@@ -34,7 +34,7 @@ export class MqttAdapter implements DeviceGatewayAdapter {
     };
   }
 
-  async getState(deviceId: string): Promise<{ status: string; last_seen: string; state_json: string }> {
+  async getState(_deviceId: string): Promise<{ status: string; last_seen: string; state_json: string }> {
     // TODO: Get last retained state from MQTT topic
     return {
       status: 'online',

@@ -1,6 +1,5 @@
 import type { MiddlewareHandler } from 'hono';
 import type { Env } from '../index.js';
-import { AppError, ERROR_CODES } from '@intent-os/contracts/api';
 
 export const idempotencyMiddleware: MiddlewareHandler<{ Bindings: Env }> = (c, next) => {
   const idempotencyKey = c.req.header('Idempotency-Key');

@@ -1,5 +1,5 @@
 import type { D1Database } from '@cloudflare/workers-types';
-import { findPaymentIntentById, findPaymentIntentsByRunId, insertPaymentIntent, updatePaymentIntentStatus, insertSettlement } from '@intent-os/db/repositories/payments.repo';
+import { findPaymentIntentById, insertPaymentIntent, updatePaymentIntentStatus } from '@intent-os/db/repositories/payments.repo';
 import { AppError, ERROR_CODES } from '@intent-os/contracts/api';
 import { emitAuditEvent, createAuditEvent } from '@intent-os/audit-sdk/emit';
 

@@ -37,7 +37,7 @@ export default {
   },
 };
 
-async function handleConnectorWebhook(request: Request, env: Env): Promise<Response> {
+async function handleConnectorWebhook(_request: Request, _env: Env): Promise<Response> {
   // TODO: Verify webhook signature
   // TODO: Parse connector event
   // TODO: Update connector health status

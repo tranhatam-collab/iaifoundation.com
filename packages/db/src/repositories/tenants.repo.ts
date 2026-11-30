@@ -1,5 +1,5 @@
 import type { D1Database } from '@cloudflare/workers-types';
-import { queryOne, queryMany, queryRun } from '../client.js';
+import { queryOne, queryRun } from '../client.js';
 
 export interface TenantRow {
   id: string;

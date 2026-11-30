@@ -93,7 +93,7 @@ function safeEqual(a: string, b: string): boolean {
 async function handlePaymentSettled(
   ctx: PaymentWebhookContext,
   event: Record<string, unknown>,
-  rawRef: string,
+  _rawRef: string,
 ): Promise<void> {
   const providerTxnRef = String(event.provider_txn_ref || '');
   if (!providerTxnRef) return;
@@ -110,18 +110,18 @@ async function handlePaymentSettled(
 }
 
 async function handlePaymentFailed(
-  ctx: PaymentWebhookContext,
-  event: Record<string, unknown>,
-  rawRef: string,
+  _ctx: PaymentWebhookContext,
+  _event: Record<string, unknown>,
+  _rawRef: string,
 ): Promise<void> {
   // TODO: Update payment intent status to failed
   // TODO: Emit alert event
 }
 
 async function handlePaymentRefunded(
-  ctx: PaymentWebhookContext,
-  event: Record<string, unknown>,
-  rawRef: string,
+  _ctx: PaymentWebhookContext,
+  _event: Record<string, unknown>,
+  _rawRef: string,
 ): Promise<void> {
   // TODO: Update payment intent status to refunded
   // TODO: Create refund record

@@ -21,7 +21,7 @@ export default {
   },
 };
 
-async function handleIntake(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+async function handleIntake(request: Request, env: Env, _ctx: ExecutionContext): Promise<Response> {
   if (request.method !== 'POST') {
     return new Response('Method not allowed', { status: 405 });
   }

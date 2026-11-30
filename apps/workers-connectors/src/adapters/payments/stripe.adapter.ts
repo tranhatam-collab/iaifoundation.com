@@ -40,7 +40,7 @@ export class StripeAdapter implements PaymentProviderAdapter {
     };
   }
 
-  async getTransferStatus(transferId: string): Promise<{ status: string; settled_at?: string; fee?: number }> {
+  async getTransferStatus(_transferId: string): Promise<{ status: string; settled_at?: string; fee?: number }> {
     // TODO: Replace with actual Stripe API call
     return {
       status: 'pending',
@@ -49,7 +49,7 @@ export class StripeAdapter implements PaymentProviderAdapter {
     };
   }
 
-  async refundTransfer(transferId: string, amount: number): Promise<{ refund_id: string; status: string }> {
+  async refundTransfer(_transferId: string, _amount: number): Promise<{ refund_id: string; status: string }> {
     // TODO: Replace with actual Stripe API call
     return {
       refund_id: `stripe_rf_${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`,
@@ -57,7 +57,7 @@ export class StripeAdapter implements PaymentProviderAdapter {
     };
   }
 
-  async verifyWebhook(payload: string, signature: string): Promise<boolean> {
+  async verifyWebhook(_payload: string, _signature: string): Promise<boolean> {
     // TODO: Implement Stripe webhook signature verification
     // const expectedSignature = crypto.createHmac('sha256', this.config.webhookSecret)
     //   .update(payload)

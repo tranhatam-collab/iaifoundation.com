@@ -1,6 +1,5 @@
 import type { D1Database } from '@cloudflare/workers-types';
-import { RUN_STATUS, STEP_STATUS } from '@intent-os/contracts/enums';
-import type { RunRow } from '@intent-os/db/repositories/runs.repo';
+import { STEP_STATUS } from '@intent-os/contracts/enums';
 
 export interface StepDefinition {
   id: string;

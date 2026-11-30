@@ -31,7 +31,7 @@ export class MatterAdapter implements DeviceGatewayAdapter {
     };
   }
 
-  async getState(deviceId: string): Promise<{ status: string; last_seen: string; state_json: string }> {
+  async getState(_deviceId: string): Promise<{ status: string; last_seen: string; state_json: string }> {
     // TODO: Read Matter attributes from device
     return {
       status: 'online',

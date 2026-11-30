@@ -15,7 +15,7 @@ export async function executeIntentService(
   db: D1Database,
   artifacts: R2Bucket,
   input: ExecuteIntentInput,
-  requestId: string,
+  _requestId: string,
 ): Promise<{ run_id: string; initial_status: string }> {
   const result = await handleIntake(db, artifacts, input);
   return { run_id: result.run_id, initial_status: result.initial_status };

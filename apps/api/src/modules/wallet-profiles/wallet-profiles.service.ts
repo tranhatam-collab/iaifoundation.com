@@ -1,5 +1,4 @@
 import type { D1Database } from '@cloudflare/workers-types';
-import { AppError, ERROR_CODES } from '@intent-os/contracts/api';
 import { emitAuditEvent, createAuditEvent } from '@intent-os/audit-sdk/emit';
 
 export interface CreateWalletProfileInput {

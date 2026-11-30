@@ -14,7 +14,7 @@ export class StablecoinAdapter implements PaymentProviderAdapter {
     this.config = config;
   }
 
-  async createTransfer(params: {
+  async createTransfer(_params: {
     amount: number;
     currency: string;
     beneficiary_id: string;
@@ -31,7 +31,7 @@ export class StablecoinAdapter implements PaymentProviderAdapter {
     };
   }
 
-  async getTransferStatus(transferId: string): Promise<{ status: string; settled_at?: string; fee?: number }> {
+  async getTransferStatus(_transferId: string): Promise<{ status: string; settled_at?: string; fee?: number }> {
     // TODO: Query blockchain for transaction receipt
     return {
       status: 'pending',
@@ -40,7 +40,7 @@ export class StablecoinAdapter implements PaymentProviderAdapter {
     };
   }
 
-  async refundTransfer(transferId: string, amount: number): Promise<{ refund_id: string; status: string }> {
+  async refundTransfer(_transferId: string, _amount: number): Promise<{ refund_id: string; status: string }> {
     // TODO: Build and submit refund transaction
     return {
       refund_id: `0x${crypto.randomUUID().replace(/-/g, '')}`,
@@ -48,7 +48,7 @@ export class StablecoinAdapter implements PaymentProviderAdapter {
     };
   }
 
-  async verifyWebhook(payload: string, signature: string): Promise<boolean> {
+  async verifyWebhook(_payload: string, _signature: string): Promise<boolean> {
     // TODO: Verify blockchain event signature or indexer webhook signature
     return true;
   }

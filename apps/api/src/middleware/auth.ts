@@ -1,4 +1,4 @@
-import type { Context, MiddlewareHandler } from 'hono';
+import type { MiddlewareHandler } from 'hono';
 import type { Env } from '../index.js';
 import { AppError, ERROR_CODES } from '@intent-os/contracts/api';
 
@@ -16,10 +16,8 @@ export const authMiddleware: MiddlewareHandler<{ Bindings: Env; Variables: { aut
     throw new AppError(ERROR_CODES.UNAUTHORIZED, 'Missing or invalid authorization header', undefined, 401);
   }
 
-  const token = authHeader.slice(7);
-
   // TODO: Implement JWT verification with Cloudflare Access or custom JWT
-  // For MVP skeleton, parse minimal claims from token
+  // For MVP skeleton, parse minimal claims from Bearer token (authHeader already validated).
   const auth: AuthContext = {
     userId: 'usr_placeholder',
     tenantId: c.req.header('X-Tenant-Id') || '',

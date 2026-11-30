@@ -64,26 +64,26 @@ export async function runStep(ctx: StepRunnerContext): Promise<StepResult> {
   }
 }
 
-async function handleApprovalStep(ctx: StepRunnerContext): Promise<StepResult> {
+async function handleApprovalStep(_ctx: StepRunnerContext): Promise<StepResult> {
   return { success: true, output: { approval_status: 'pending' } };
 }
 
-async function handlePaymentStep(ctx: StepRunnerContext): Promise<StepResult> {
+async function handlePaymentStep(_ctx: StepRunnerContext): Promise<StepResult> {
   return { success: true, output: { payment_status: 'initiated' } };
 }
 
-async function handleDeviceCommandStep(ctx: StepRunnerContext): Promise<StepResult> {
+async function handleDeviceCommandStep(_ctx: StepRunnerContext): Promise<StepResult> {
   return { success: true, output: { command_status: 'sent' } };
 }
 
-async function handleProofCollectionStep(ctx: StepRunnerContext): Promise<StepResult> {
+async function handleProofCollectionStep(_ctx: StepRunnerContext): Promise<StepResult> {
   return { success: true, output: { proof_status: 'collected' } };
 }
 
-async function handleVerificationStep(ctx: StepRunnerContext): Promise<StepResult> {
+async function handleVerificationStep(_ctx: StepRunnerContext): Promise<StepResult> {
   return { success: true, output: { verification_status: 'passed' } };
 }
 
-async function handleNotificationStep(ctx: StepRunnerContext): Promise<StepResult> {
+async function handleNotificationStep(_ctx: StepRunnerContext): Promise<StepResult> {
   return { success: true, output: { notification_status: 'sent' } };
 }
